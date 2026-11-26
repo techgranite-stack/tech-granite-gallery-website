@@ -193,6 +193,13 @@ export function productJsonLd(stone: StoneProduct, images: string[] = []) {
     // Absolute URLs: schema.org requires them and Google silently discards
     // relative ones, which is why no Product node on the site had a usable image.
     image: Array.from(new Set(resolved.filter(Boolean))).map(abs).slice(0, 6),
+    subjectOf: Array.from(new Set(resolved.filter(Boolean))).slice(0, 6).map((imgUrl) => ({
+      '@type': 'ImageObject',
+      contentUrl: abs(imgUrl),
+      url: abs(imgUrl),
+      name: `${stone.name} ${categoryLabel} Slab`,
+      caption: `${stone.name} natural ${categoryLabel.toLowerCase()} slab photographed at Granite Gallery Kishangarh, Rajasthan`,
+    })),
     sku: stone.slug,
     category: categoryLabel,
     ...(stone.altNames?.length ? { alternateName: stone.altNames } : {}),

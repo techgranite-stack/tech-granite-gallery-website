@@ -1,5 +1,3 @@
-import { readdirSync, statSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { allStones } from '@/data/stone-index';
 import { productsData } from '@/lib/product-data';
 import { teamMembers } from '@/data/team';
@@ -8,7 +6,6 @@ import { finishesData } from '@/lib/finish-data';
 import { projectsData } from '@/lib/project-data';
 import { blogPostsData } from '@/lib/blog-data';
 import { landingPages } from '@/lib/landing-pages-data';
-import { getAllLandingSlugs, getLandingPage } from '@/lib/landing';
 import { SITE_URL } from '@/lib/seo-url';
 import { IMAGE_SITEMAP_NS } from '@/lib/sitemap-images';
 import {
@@ -31,6 +28,8 @@ export async function GET() {
   const lastMod = new Date().toISOString();
   // Map of canonical page URL -> list of associated image assets
   const pageMap = new Map<string, ImageEntry[]>();
+  // Tracks images to enforce 1:1 image-to-canonical-page mapping and eliminate duplicate image claims
+  const claimedImages = new Set<string>();
 
   const addImageToPage = (pageUrl: string, rawPath: string | undefined, title: string, caption?: string) => {
     if (!rawPath) return;
@@ -56,45 +55,24 @@ export async function GET() {
     }
 
     const fullUrl = `${SITE_URL}${cleanPath}`;
-    const existing = pageMap.get(pageUrl) ?? [];
-    if (!existing.some((entry) => entry.url === fullUrl)) {
-      existing.push({
-        url: fullUrl,
-        title: title || 'Natural Stone Slabs',
-        caption: caption || title,
-      });
-      pageMap.set(pageUrl, existing);
+
+    // If an image is already registered to its primary canonical owner page, do not re-claim on secondary/fallback pages
+    if (claimedImages.has(fullUrl)) {
+      return;
     }
+
+    claimedImages.add(fullUrl);
+
+    const existing = pageMap.get(pageUrl) ?? [];
+    existing.push({
+      url: fullUrl,
+      title: title || 'Natural Stone Slabs',
+      caption: caption || title,
+    });
+    pageMap.set(pageUrl, existing);
   };
 
-  // 1. Team Page Images
-  for (const member of teamMembers) {
-    const pageUrl = `${SITE_URL}/team/${member.slug}`;
-    addImageToPage(
-      pageUrl,
-      member.image,
-      `${member.name} — ${member.role} at Granite Gallery`,
-      `${member.name}, ${member.expertise || member.role} in Kishangarh, Rajasthan`
-    );
-  }
-
-  // 2. Product Data (Legacy & Collections)
-  for (const p of productsData) {
-    const pageUrl = `${SITE_URL}/collections/${p.type}/${p.slug}`;
-    const pTitle = `${p.name} ${p.type === 'granite' ? 'Granite' : 'Marble'} Slab`;
-    const heroImg = resolveCollectionImage(p.type, p.slug, 'hero', p.heroImage);
-    const standImg = resolveCollectionImage(p.type, p.slug, 'stand', p.standImage ?? p.heroImage);
-    const catalogImg = resolveCollectionImage(p.type, p.slug, 'catalog', p.catalogImage ?? p.heroImage);
-
-    addImageToPage(pageUrl, heroImg, `${p.name} Hero Slab`, `${pTitle} - premium natural stone lot`);
-    addImageToPage(pageUrl, standImg, `${p.name} Display Stand`, `${pTitle} display in Kishangarh showroom`);
-    addImageToPage(pageUrl, catalogImg, `${p.name} Catalogue Cut`, `${pTitle} gangsaw calibrated cut`);
-    for (const g of p.gallery ?? []) {
-      addImageToPage(pageUrl, g, `${p.name} Installation Gallery`, `${pTitle} installed application`);
-    }
-  }
-
-  // 3. Stone Catalogue Index (All 98 catalog stones: Granite, Marble, Sandstone, Quartzite, Slate, Limestone, etc.)
+  // 1. Stone Catalogue Index (Primary Canonical Product Pages: /granite/[slug], /marble/[slug], /collections/[cat]/[slug])
   for (const stone of allStones) {
     let pageUrl = `${SITE_URL}/granite/${stone.slug}`;
     if (stone.category === 'marble' || stone.category === 'imported-marble') {
@@ -113,7 +91,7 @@ export async function GET() {
     addImageToPage(pageUrl, catalog, `${stone.name} Catalogue Cut`, `${stoneTitle} slab cut and calibration`);
   }
 
-  // 4. Applications Showcase Images
+  // 2. Applications Showcase Images
   for (const app of applicationsData) {
     const pageUrl = `${SITE_URL}/applications/${app.slug}`;
     addImageToPage(pageUrl, app.heroImage, `${app.title} Stone Application Hero`, app.tagline || app.description);
@@ -125,13 +103,13 @@ export async function GET() {
     }
   }
 
-  // 5. Finish Texture Images
+  // 3. Finish Texture Images
   for (const finish of finishesData) {
     const pageUrl = `${SITE_URL}/finishes/${finish.slug}`;
     addImageToPage(pageUrl, finish.image, `${finish.name} Surface Finish`, finish.subtitle || finish.description);
   }
 
-  // 6. Landmark Project Images
+  // 4. Landmark Project Images
   for (const project of projectsData) {
     const pageUrl = `${SITE_URL}/projects/${project.slug}`;
     addImageToPage(pageUrl, project.heroImage, `${project.title} Architectural Stone Project`, project.scope || project.category);
@@ -140,19 +118,44 @@ export async function GET() {
     }
   }
 
-  // 7. Blog Article Images
+  // 5. Blog Article Images
   for (const blog of blogPostsData) {
     const pageUrl = `${SITE_URL}/blogs/${blog.slug}`;
     addImageToPage(pageUrl, blog.image, blog.title, blog.excerpt || blog.title);
   }
 
-  // 8. All Landing Pages (Programmatic & Handcrafted Landing Pages with stone photos)
-  const handcraftedSlugs = Object.keys(landingPages);
-  const programmaticSlugs = getAllLandingSlugs();
-  const allLandingSlugs = Array.from(new Set([...handcraftedSlugs, ...programmaticSlugs]));
+  // 6. Team Page Images
+  for (const member of teamMembers) {
+    const pageUrl = `${SITE_URL}/team/${member.slug}`;
+    addImageToPage(
+      pageUrl,
+      member.image,
+      `${member.name} — ${member.role} at Granite Gallery`,
+      `${member.name}, ${member.expertise || member.role} in Kishangarh, Rajasthan`
+    );
+  }
 
-  for (const slug of allLandingSlugs) {
-    const page = landingPages[slug] ?? getLandingPage(slug);
+  // 7. Product Data Collections (Any remaining unique collection stones)
+  for (const p of productsData) {
+    const pageUrl = `${SITE_URL}/collections/${p.type}/${p.slug}`;
+    const pTitle = `${p.name} ${p.type === 'granite' ? 'Granite' : 'Marble'} Slab`;
+    const heroImg = resolveCollectionImage(p.type, p.slug, 'hero', p.heroImage);
+    const standImg = resolveCollectionImage(p.type, p.slug, 'stand', p.standImage ?? p.heroImage);
+    const catalogImg = resolveCollectionImage(p.type, p.slug, 'catalog', p.catalogImage ?? p.heroImage);
+
+    addImageToPage(pageUrl, heroImg, `${p.name} Hero Slab`, `${pTitle} - premium natural stone lot`);
+    addImageToPage(pageUrl, standImg, `${p.name} Display Stand`, `${pTitle} display in Kishangarh showroom`);
+    addImageToPage(pageUrl, catalogImg, `${p.name} Catalogue Cut`, `${pTitle} gangsaw calibrated cut`);
+    for (const g of p.gallery ?? []) {
+      addImageToPage(pageUrl, g, `${p.name} Installation Gallery`, `${pTitle} installed application`);
+    }
+  }
+
+  // 8. Handcrafted Landmark Guides (Curated high-intent landing pages with genuine stone photos)
+  const handcraftedSlugs = Object.keys(landingPages);
+
+  for (const slug of handcraftedSlugs) {
+    const page = landingPages[slug];
     if (!page) continue;
     const pageUrl = `${SITE_URL}/${slug}`;
     const caption = Array.isArray(page.tagline)
@@ -163,31 +166,31 @@ export async function GET() {
     }
   }
 
-  // 9. Filesystem Scan of public/images to catch any remaining asset and attach to /collections or /
-  try {
-    const publicImagesDir = join(process.cwd(), 'public', 'images');
-    if (existsSync(publicImagesDir)) {
-      const walkDir = (dir: string) => {
-        const entries = readdirSync(dir);
-        for (const entry of entries) {
-          const fullPath = join(dir, entry);
-          const stat = statSync(fullPath);
-          if (stat.isDirectory()) {
-            walkDir(fullPath);
-          } else if (/\.(webp|png|jpe?g)$/i.test(entry)) {
-            const relPath = fullPath.substring(fullPath.indexOf('/public/') + 7);
-            const baseName = entry.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ');
-            const formattedTitle = baseName.charAt(0).toUpperCase() + baseName.slice(1);
-            // Default to collections hub if not already mapped
-            addImageToPage(`${SITE_URL}/collections`, relPath, `${formattedTitle} Natural Stone Asset`, `Granite Gallery authentic stone inventory`);
-          }
-        }
-      };
-      walkDir(publicImagesDir);
-    }
-  } catch (err) {
-    console.error('Error walking public/images:', err);
-  }
+  // 9. Core Brand, Facility & Showroom Assets
+  addImageToPage(
+    `${SITE_URL}/about`,
+    '/images/about/White_marble_sculpture_overlooki.webp',
+    'White Marble Sculpture Showcase',
+    'Artistic hand-sculpted white marble masterpiece at Granite Gallery Kishangarh'
+  );
+  addImageToPage(
+    `${SITE_URL}/collections`,
+    '/images/collections/showroom/marble-showroom-display-wall-kishangarh.webp',
+    'Marble Showroom Display Wall Kishangarh',
+    'Authentic natural stone slabs showcased in Kishangarh showroom'
+  );
+  addImageToPage(
+    `${SITE_URL}/collections`,
+    '/images/collections/showroom/slate-showroom-display-wall-kishangarh.webp',
+    'Slate Showroom Display Wall Kishangarh',
+    'Natural slate and quartzite stone displays in Kishangarh gallery'
+  );
+  addImageToPage(
+    `${SITE_URL}`,
+    '/images/hero/granite-gallery-natural-stone-masterpiece.webp',
+    'Granite Gallery Kishangarh Masterpiece',
+    'India premier natural stone gallery in Kishangarh Rajasthan'
+  );
 
   // Build standard Google Image Sitemap XML where <loc> is the hosting webpage URL
   let xml = `<?xml version="1.0" encoding="UTF-8"?>

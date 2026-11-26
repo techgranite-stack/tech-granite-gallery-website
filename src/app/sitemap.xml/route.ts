@@ -49,8 +49,8 @@ function getSubSitemapsWithCounts(): SubSitemapInfo[] {
     finishesData.length +
     projectsData.length +
     blogPostsData.length +
-    allLandingSlugs.length +
-    1; // /collections
+    handcraftedSlugs.length +
+    3; // /, /about, /collections
 
   return [
     { path: 'sitemap-main.xml', count: mainCount },
@@ -80,9 +80,8 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${subs.map(({ path, count }) => `  <sitemap>
+${subs.map(({ path }) => `  <sitemap>
     <loc>${SITE_URL}/sitemap/${path}</loc>
-    <count>${count}</count>
     <lastmod>${lastMod}</lastmod>
   </sitemap>`).join('\n')}
 </sitemapindex>`;

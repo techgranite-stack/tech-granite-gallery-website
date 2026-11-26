@@ -203,9 +203,8 @@ export default function ProcessSteps({
 
               const cardContent = (
                 <article
-                  className={`${styles.stepCard} ${isVisualization ? styles.stepCardFeatured : ''} ${
-                    isLeft ? styles.cardLeft : styles.cardRight
-                  }`}
+                  className={`${styles.stepCard} ${isVisualization ? styles.stepCardFeatured : ''} ${isLeft ? styles.cardLeft : styles.cardRight
+                    }`}
                 >
                   <div className={styles.cardHeader}>
                     <div className={styles.titleWrap}>
@@ -240,9 +239,8 @@ export default function ProcessSteps({
                     </div>
                     {/* Horizontal connector arm linking node to the card */}
                     <div
-                      className={`${styles.connectorArm} ${
-                        isLeft ? styles.connectorArmLeft : styles.connectorArmRight
-                      }`}
+                      className={`${styles.connectorArm} ${isLeft ? styles.connectorArmLeft : styles.connectorArmRight
+                        }`}
                       aria-hidden="true"
                     />
                   </div>
@@ -267,7 +265,7 @@ export default function ProcessSteps({
 
               <div className={styles.cta}>
                 <div className={styles.ctaGlow} aria-hidden="true" />
-                
+
                 {/* Architectural Gemstone Facet Icon */}
                 <span className={styles.ctaIcon} aria-hidden="true">
                   <svg

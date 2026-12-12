@@ -86,8 +86,8 @@ export async function GET() {
     const stand = resolveStandImage(stone.slug, stone.heroImages[0] ?? stone.thumbnail);
     const catalog = resolveCatalogImage(stone.slug, stone.thumbnail);
 
-    addImageToPage(pageUrl, hero, `${stone.name} Gangsaw Slabs`, `${stoneTitle} ready for dispatch from Kishangarh`);
     addImageToPage(pageUrl, stand, `${stone.name} Showroom Stand`, `${stoneTitle} surface finish and texture`);
+    addImageToPage(pageUrl, hero, `${stone.name} Gangsaw Slabs`, `${stoneTitle} ready for dispatch from Kishangarh`);
     addImageToPage(pageUrl, catalog, `${stone.name} Catalogue Cut`, `${stoneTitle} slab cut and calibration`);
   }
 
@@ -143,8 +143,8 @@ export async function GET() {
     const standImg = resolveCollectionImage(p.type, p.slug, 'stand', p.standImage ?? p.heroImage);
     const catalogImg = resolveCollectionImage(p.type, p.slug, 'catalog', p.catalogImage ?? p.heroImage);
 
-    addImageToPage(pageUrl, heroImg, `${p.name} Hero Slab`, `${pTitle} - premium natural stone lot`);
     addImageToPage(pageUrl, standImg, `${p.name} Display Stand`, `${pTitle} display in Kishangarh showroom`);
+    addImageToPage(pageUrl, heroImg, `${p.name} Hero Slab`, `${pTitle} - premium natural stone lot`);
     addImageToPage(pageUrl, catalogImg, `${p.name} Catalogue Cut`, `${pTitle} gangsaw calibrated cut`);
     for (const g of p.gallery ?? []) {
       addImageToPage(pageUrl, g, `${p.name} Installation Gallery`, `${pTitle} installed application`);

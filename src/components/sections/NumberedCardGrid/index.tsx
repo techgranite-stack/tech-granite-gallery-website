@@ -59,10 +59,11 @@ export default function NumberedCardGrid({
           duration: 1.4,
           stagger: 0.1,
           ease: 'expo.out',
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current.querySelector(`.${styles.grid}`),
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
+            start: 'top 96%',
+            once: true,
           },
         }
       );
@@ -77,10 +78,11 @@ export default function NumberedCardGrid({
           duration: 1,
           stagger: 0.07,
           ease: 'power3.out',
+          immediateRender: false,
           scrollTrigger: {
             trigger: sectionRef.current.querySelector(`.${styles.grid}`),
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
+            start: 'top 96%',
+            once: true,
           },
         }
       );

@@ -38,13 +38,13 @@ export async function generateMetadata(
   const { category, slug } = await params;
   const product = productsData.find((p) => p.slug === slug);
   if (!product || product.type !== category) return {};
-  const heroImg = resolveCollectionImage(product.type, product.slug, 'hero', product.heroImage);
+  const standImg = resolveCollectionImage(product.type, product.slug, 'stand', product.standImage ?? product.heroImage);
   return buildMetadata({
     title: product.metaTitle,
     description: product.metaDescription,
     keywords: product.keywords,
     canonical: `/collections/${product.type}/${product.slug}`,
-    image: { url: heroImg, width: 1800, height: 1200, alt: product.name },
+    image: { url: standImg, width: 1376, height: 768, alt: product.name },
   });
 }
 

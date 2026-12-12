@@ -32,8 +32,8 @@ export default function Reveal({
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
-        start: threshold,
-        toggleActions: 'play none none reverse',
+        start: threshold === 'top 85%' ? 'top 96%' : threshold,
+        once: true,
       },
     });
 
@@ -60,6 +60,7 @@ export default function Reveal({
         delay,
         stagger,
         ease: 'power3.out',
+        immediateRender: false,
       }
     );
   }, { scope: containerRef });

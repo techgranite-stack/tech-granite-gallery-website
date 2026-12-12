@@ -116,8 +116,8 @@ export default function CinematicFocalSlider({
     if (!sectionRef.current) return;
     gsap.fromTo(sectionRef.current.querySelector(`.${styles.layout}`),
       { y: 40, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', once: true } }
+      { y: 0, opacity: 1, duration: 1, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true } }
     );
   }, { scope: sectionRef });
 

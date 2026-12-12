@@ -30,8 +30,8 @@ export default function StatsBand({ stats }: StatsBandProps) {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: sectionRef.current,
-        start: isMobile ? 'top 90%' : 'top 78%',
-        toggleActions: 'play none none reverse',
+        start: 'top 96%',
+        once: true,
       }
     });
 
@@ -43,7 +43,8 @@ export default function StatsBand({ stats }: StatsBandProps) {
           scaleY: 1,
           duration: 1.1,
           ease: 'power3.inOut',
-          transformOrigin: 'center top'
+          transformOrigin: 'center top',
+          immediateRender: false,
         },
         0
       );
@@ -60,7 +61,8 @@ export default function StatsBand({ stats }: StatsBandProps) {
         opacity: 1,
         duration: 0.9,
         stagger: 0.08,
-        ease: 'power3.out'
+        ease: 'power3.out',
+        immediateRender: false,
       },
       isMobile ? 0 : 0.2 // delay slightly on desktop to wait for side line draw
     );

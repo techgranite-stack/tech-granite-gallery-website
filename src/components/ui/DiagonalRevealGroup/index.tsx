@@ -40,9 +40,11 @@ export default function DiagonalRevealGroup({
         duration,
         stagger,
         ease: 'power4.out',
+        immediateRender: false,
         scrollTrigger: {
           trigger: containerRef.current,
-          start,
+          start: start === 'top 75%' ? 'top 96%' : start,
+          once: true,
         },
       }
     );

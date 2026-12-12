@@ -101,8 +101,8 @@ export default function BannerContactForm({
       cardRef.current,
       { y: 48, opacity: 0 },
       {
-        y: 0, opacity: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: cardRef.current, start: 'top 82%', once: true },
+        y: 0, opacity: 1, duration: 1, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: cardRef.current, start: 'top 96%', once: true },
       }
     );
     // Parallax on banner background

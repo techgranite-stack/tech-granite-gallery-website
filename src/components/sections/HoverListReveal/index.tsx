@@ -338,22 +338,22 @@ export default function HoverListReveal({
     gsap.fromTo(sectionRef.current.querySelector(`.${styles.topHeader}`),
       { y: 32, opacity: 0 },
       {
-        y: 0, opacity: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 80%', once: true }
+        y: 0, opacity: 1, duration: 1, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
     gsap.fromTo(sectionRef.current.querySelector(`.${styles.drumWrap}`),
       { x: -48, opacity: 0 },
       {
-        x: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.15,
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', once: true }
+        x: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.15, immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
     gsap.fromTo(sectionRef.current.querySelector(`.${styles.imagePanel}`),
       { x: 48, opacity: 0 },
       {
-        x: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.15,
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', once: true }
+        x: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.15, immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
   }, { scope: sectionRef });

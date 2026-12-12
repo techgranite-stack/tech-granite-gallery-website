@@ -126,7 +126,7 @@ export default function PortraitTeamGrid({ members = defaultMembers }: PortraitT
     const info = sectionRef.current.querySelectorAll(`.${styles.info}`);
     const actions = sectionRef.current.querySelectorAll(`.${styles.actions}`);
 
-    // Fade-in and scale pop for circular portraits
+    // Fade-in and scale pop for circular portraits (immediateRender: false keeps images visible for crawlers)
     gsap.fromTo(portraits,
       { scale: 0.8, opacity: 0 },
       {
@@ -135,10 +135,11 @@ export default function PortraitTeamGrid({ members = defaultMembers }: PortraitT
         duration: 1.1,
         stagger: 0.15,
         ease: 'back.out(1.4)',
+        immediateRender: false,
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 75%',
-          toggleActions: 'play none none reverse',
+          start: 'top 96%',
+          once: true,
         },
       }
     );
@@ -152,10 +153,11 @@ export default function PortraitTeamGrid({ members = defaultMembers }: PortraitT
         duration: 0.9,
         stagger: 0.1,
         ease: 'power3.out',
+        immediateRender: false,
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 70%',
-          toggleActions: 'play none none reverse',
+          start: 'top 96%',
+          once: true,
         },
       }
     );

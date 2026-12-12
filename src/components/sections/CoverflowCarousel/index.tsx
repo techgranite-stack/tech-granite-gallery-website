@@ -203,22 +203,22 @@ export default function CoverflowCarouselSection({ products = defaultProducts }:
     gsap.fromTo(heading,
       { y: 30, opacity: 0 },
       {
-        y: 0, opacity: 1, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', toggleActions: 'play none none reverse' }
+        y: 0, opacity: 1, duration: 1, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
     gsap.fromTo(stage,
       { opacity: 0, scale: 0.95 },
       {
-        opacity: 1, scale: 1, duration: 1.2, delay: 0.1, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none reverse' }
+        opacity: 1, scale: 1, duration: 1.2, delay: 0.1, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
     gsap.fromTo(nav,
       { y: 20, opacity: 0 },
       {
-        y: 0, opacity: 1, duration: 0.8, delay: 0.3, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none reverse' }
+        y: 0, opacity: 1, duration: 0.8, delay: 0.3, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true }
       }
     );
   }, { scope: sectionRef, dependencies: [products] });

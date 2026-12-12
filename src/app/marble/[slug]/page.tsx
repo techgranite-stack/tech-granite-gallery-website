@@ -35,16 +35,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const product = getProductBySlug(params.slug);
   if (!product) return {};
-  const heroImage = resolveHeroImage(product.slug, product.heroImages[0] ?? product.thumbnail);
+  const standImage = resolveStandImage(product.slug, product.heroImages[0] ?? product.thumbnail);
   return buildMetadata({
     title: product.metaTitle,
     description: product.metaDescription,
     keywords: product.keywords,
     canonical: `/marble/${product.slug}`,
     image: {
-      url: heroImage,
-      width: 1800,
-      height: 1200,
+      url: standImage,
+      width: 1376,
+      height: 768,
       alt: `${product.name} Marble Slab — Kishangarh, Rajasthan`,
     },
   });
@@ -92,7 +92,7 @@ export default function MarbleProductPage({ params }: PageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product, [heroImage, standImage, catalogImage])) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product, [standImage, heroImage, catalogImage])) }}
       />
       <script
         type="application/ld+json"

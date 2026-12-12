@@ -243,8 +243,8 @@ export default function StoneListingSection({
     if (!sectionRef.current) return;
     if (topBarRef.current) {
       gsap.fromTo(topBarRef.current, { y: -22, opacity: 0 }, {
-        y: 0, opacity: 1, duration: 0.75, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+        y: 0, opacity: 1, duration: 0.75, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true },
       });
     }
     const sidebarGroups = sidebarRef.current
@@ -252,8 +252,8 @@ export default function StoneListingSection({
       : [];
     if (sidebarGroups.length > 0) {
       gsap.fromTo(sidebarGroups, { x: -28, opacity: 0 }, {
-        x: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', toggleActions: 'play none none none' },
+        x: 0, opacity: 1, stagger: 0.1, duration: 0.8, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true },
       });
     }
     const cards = gridRef.current
@@ -262,14 +262,14 @@ export default function StoneListingSection({
     if (cards.length > 0) {
       gsap.fromTo(cards, { opacity: 0, y: 60, scale: 0.94 }, {
         opacity: 1, y: 0, scale: 1,
-        stagger: { each: 0.065, from: 'start' }, duration: 0.78, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none none' },
+        stagger: { each: 0.065, from: 'start' }, duration: 0.78, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true },
       });
     }
     if (mCardRef.current) {
       gsap.fromTo(mCardRef.current, { opacity: 0, y: 40 }, {
-        opacity: 1, y: 0, duration: 0.75, ease: 'power3.out',
-        scrollTrigger: { trigger: sectionRef.current, start: 'top 78%', toggleActions: 'play none none none' },
+        opacity: 1, y: 0, duration: 0.75, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: 'top 96%', once: true },
       });
     }
   }, { scope: sectionRef, dependencies: [] });

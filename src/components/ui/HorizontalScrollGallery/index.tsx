@@ -57,9 +57,11 @@ export default function HorizontalScrollGallery({ items }: HorizontalScrollGalle
         duration: 1.2,
         stagger: 0.12,
         ease: 'power3.out',
+        immediateRender: false,
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 80%',
+          start: 'top 96%',
+          once: true,
         },
       }
     );

@@ -99,10 +99,11 @@ export default function ProcessSteps({
               x: 0,
               duration: 0.85,
               ease: 'power3.out',
+              immediateRender: false,
               scrollTrigger: {
                 trigger: row,
-                start: 'top 82%',
-                toggleActions: 'play none none reverse',
+                start: 'top 96%',
+                once: true,
               },
             }
           );
@@ -117,10 +118,11 @@ export default function ProcessSteps({
               opacity: 1,
               duration: 0.6,
               ease: 'back.out(1.7)',
+              immediateRender: false,
               scrollTrigger: {
                 trigger: row,
-                start: 'top 82%',
-                toggleActions: 'play none none reverse',
+                start: 'top 96%',
+                once: true,
               },
             }
           );

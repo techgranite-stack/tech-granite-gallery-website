@@ -142,10 +142,11 @@ export default function HorizontalScrollGallery({
       {
         opacity: 1, y: 0,
         duration: 1.1, stagger: 0.08, ease: 'power3.out',
+        immediateRender: false,
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
+          start: 'top 96%',
+          once: true,
         },
         onComplete: () => {
           const x = Number(gsap.getProperty(track, 'x')) || 0;

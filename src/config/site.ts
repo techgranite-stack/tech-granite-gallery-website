@@ -11,7 +11,13 @@ export const siteConfig = {
    * disable analytics on any deploy that forgot to set it. Override per
    * environment with NEXT_PUBLIC_GA_ID; set it to "" to disable the tag.
    */
-  gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID ?? "G-HTXN3PXHEF",
+  gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID ?? "G-HC8J73QQ9Q",
+  /**
+   * Google Tag Manager container. Used only for extra tools (Clarity heatmaps,
+   * Ads / Meta conversions) — GA4 itself stays on gtag.js above, so do NOT add
+   * a GA4 tag inside this container. Set NEXT_PUBLIC_GTM_ID="" to disable.
+   */
+  gtmId: process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-PHFF5G7J",
   /**
    * Google Search Console "HTML tag" verification token — the `content` value
    * only, not the whole <meta> tag. Get it from Search Console → Settings →

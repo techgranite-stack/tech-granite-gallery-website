@@ -31,6 +31,29 @@ export async function POST(request: Request) {
     const formattedMessage = (message && typeof message === 'string') ? message.trim() : 'No notes provided';
     const spaceInterest = (application_interest && typeof application_interest === 'string') ? application_interest.trim() : 'General Natural Stone Enquiry';
 
+    // ── Lead attribution (sent by the browser via getAttributionFields) ─────────
+    const esc = (v: unknown) =>
+      String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string)).slice(0, 300);
+    const attr = (k: string) => (typeof body[k] === 'string' && body[k].trim() ? esc(body[k].trim()) : '');
+    const firstSource = attr('attr_first_source');
+    const firstMedium = attr('attr_first_medium');
+    const leadSourceLabel = firstSource ? `${firstSource} / ${firstMedium || 'unknown'}` : 'Unknown (tracking blocked)';
+    const attributionRows: [string, string][] = [
+      ['Lead Source', leadSourceLabel],
+      ['First Landing Page', attr('attr_first_landing_page')],
+      ['Submitted From', attr('submitted_from')],
+      ['Campaign', attr('attr_first_campaign')],
+      ['Search Term', attr('attr_first_term')],
+      ['Google Ads Click', attr('attr_first_gclid') ? 'Yes (gclid present)' : ''],
+      ['Referrer', attr('attr_first_referrer')],
+      ['This Session Source', attr('attr_last_source') ? `${attr('attr_last_source')} / ${attr('attr_last_medium')}` : ''],
+      ['Visits Before Enquiry', attr('attr_visit_count')],
+      ['First Seen', attr('attr_first_seen_at')],
+    ].filter(([, v]) => v) as [string, string][];
+    const attributionHtml = attributionRows
+      .map(([label, value]) => `<div class="lead-row"><div class="label">${label}:</div><div class="value">${value}</div></div>`)
+      .join('');
+
     // Get fresh environment variables per request
     const rawApiKey = process.env.RESEND_API_KEY || '';
     const resendApiKey = rawApiKey.replace(/['"]/g, '').trim();
@@ -96,6 +119,11 @@ export async function POST(request: Request) {
               <p style="background: #F8F5F0; padding: 16px; border-radius: 8px; font-size: 14px; line-height: 1.6; color: #3E2723; margin-top: 0;">
                 "${formattedMessage}"
               </p>
+
+              <h3 style="font-family: Georgia, serif; font-size: 16px; color: #2A1A17; margin: 24px 0 10px;">How This Lead Found Us:</h3>
+              <div class="lead-box" style="margin-bottom:0;">
+                ${attributionHtml || '<div class="lead-row"><div class="value">No attribution data</div></div>'}
+              </div>
             </div>
             <div class="footer">
               Granite Gallery Web Lead System · Kishangarh, Rajasthan, India
@@ -108,7 +136,7 @@ export async function POST(request: Request) {
       const sendResult = await resend.emails.send({
         from: fromEmail,
         to: [notificationEmail],
-        subject: `New Lead: ${formattedName} — ${spaceInterest}`,
+        subject: `New Lead: ${formattedName} — ${spaceInterest} [${firstSource || 'unknown'}]`,
         html: adminEmailHtml,
         ...(hasValidEmail ? { replyTo: formattedEmail } : {}),
       });

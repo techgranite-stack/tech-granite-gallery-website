@@ -3,7 +3,8 @@ import { useState, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { trackEvent } from '@/lib/analytics';
+import { trackLead } from '@/lib/analytics';
+import { getAttributionFields } from '@/lib/attribution';
 import {
   LayoutGrid,
   ChefHat,
@@ -175,6 +176,7 @@ export default function BannerContactForm({
     fd.set('country_code', countryCode);
     fd.append('access_key', web3FormsKey);
     if (application) fd.append('application_interest', application);
+    for (const [k, v] of Object.entries(getAttributionFields())) fd.set(k, v);
 
 
 
@@ -184,9 +186,7 @@ export default function BannerContactForm({
       if (data.success) {
         // Fired only after the API confirms delivery — validation failures and
         // failed sends above never reach here, so this counts real enquiries.
-        trackEvent('generate_lead', {
-          form: 'banner_contact',
-          page_path: window.location.pathname,
+        trackLead('banner_contact', {
           ...(application ? { application_interest: application } : {}),
         });
         setStatus('success');

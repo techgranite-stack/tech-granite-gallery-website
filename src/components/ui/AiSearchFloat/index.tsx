@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { trackAiEngineClick } from '@/lib/analytics';
 import styles from './AiSearchFloat.module.css';
 
 export const GRANITE_GALLERY_AI_QUERY =
@@ -109,6 +110,7 @@ export default function AiSearchFloat() {
     }
 
     const targetUrl = engine.getUrl(GRANITE_GALLERY_AI_QUERY);
+    trackAiEngineClick(engine.name, 'ai_float');
     window.open(targetUrl, '_blank', 'noopener,noreferrer');
 
     setToastMessage(`Opening ${engine.name} (Starting free chat...)`);

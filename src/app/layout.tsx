@@ -10,7 +10,8 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 import QuickDialog from "@/components/ui/QuickDialog";
 import QuoteModal from "@/components/ui/QuoteModal";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
-import WhatsAppClickTracker from "@/components/analytics/WhatsAppClickTracker";
+import GoogleTagManager from "@/components/analytics/GoogleTagManager";
+import EngagementTracker from "@/components/analytics/EngagementTracker";
 import { siteConfig } from "@/config/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
@@ -125,7 +126,8 @@ export default function RootLayout({
           <QuoteModal />
         </SmoothScroll>
         <GoogleAnalytics gaId={siteConfig.gaMeasurementId} />
-        <WhatsAppClickTracker />
+        <GoogleTagManager gtmId={siteConfig.gtmId} />
+        <EngagementTracker />
       </body>
     </html>
   );

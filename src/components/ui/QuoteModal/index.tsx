@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import styles from './QuoteModal.module.css';
 import { COUNTRY_CODES, formatFullPhoneNumber } from '@/data/country-codes';
+import { trackLead } from '@/lib/analytics';
+import { getAttributionFields } from '@/lib/attribution';
 
 const LOCAL_STORAGE_SUBMITTED_KEY = 'gg_quote_submitted';
 const SESSION_AUTO_OPENED_KEY = 'gg_quote_auto_opened_session';
@@ -170,6 +172,7 @@ export default function QuoteModal() {
           message: query,
           application_interest: 'Direct Factory Quote Modal',
           location: 'Website Lead',
+          ...getAttributionFields(),
         }),
       });
 
@@ -180,6 +183,7 @@ export default function QuoteModal() {
       }
 
       setSubmitSuccess(true);
+      trackLead('quote_modal');
       setHasSubmitted(true);
       if (typeof window !== 'undefined') {
         localStorage.setItem(LOCAL_STORAGE_SUBMITTED_KEY, 'true');

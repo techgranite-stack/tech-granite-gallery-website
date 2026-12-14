@@ -9,6 +9,7 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import QuickDialog from "@/components/ui/QuickDialog";
 import QuoteModal from "@/components/ui/QuoteModal";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import GoogleTagManager from "@/components/analytics/GoogleTagManager";
@@ -130,6 +131,7 @@ export default function RootLayout({
         <GoogleTagManager gtmId={siteConfig.gtmId} />
         <EngagementTracker />
         <SpeedInsights />
+        <Analytics />
       </body>
     </html>
   );
